@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 2025·回响 & 2026·前瞻</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 重置与基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --ai-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --future-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-bg: #0a0e2a;
+            --darker-bg: #05071a;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --card-border: rgba(100, 150, 255, 0.3);
+            --text-primary: #e6f1ff;
+            --text-secondary: #a5b4fc;
+            --text-muted: rgba(165, 180, 252, 0.7);
+            --accent-gold: #ffd700;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #6ee7b7;
+            --accent-teal: #38f9d7;
+        }
+        
+        body {
+            background-color: var(--darker-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 星空背景 */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(76, 29, 149, 0.15) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 80%, rgba(30, 64, 175, 0.1) 0%, transparent 40%),
+                radial-gradient(ellipse at 40% 60%, rgba(124, 58, 237, 0.1) 0%, transparent 40%);
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .star.small {
+            width: 1px;
+            height: 1px;
+            opacity: 0.6;
+        }
+        
+        .star.medium {
+            width: 2px;
+            height: 2px;
+            opacity: 0.8;
+        }
+        
+        .star.large {
+            width: 3px;
+            height: 3px;
+            opacity: 1;
+        }
+        
+        .star.twinkle {
+            animation: twinkle 3s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* 页面容器 */
+        .page-container {
+            display: none;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .page-container.active {
+            display: block;
+        }
+        
+        /* 首页样式 */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding-top: 20%;
+            text-align: center;
+        }
+        
+        .home-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #6ee7b7, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .home-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+        
+        .intro-text {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 0 10px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        
+        .intro-text p {
+            margin-bottom: 1rem;
+            text-indent: 2em;
+        }
+        
+        .home-footer {
+            margin-top: auto;
+            padding: 2rem 0;
+        }
+        
+        .declaration {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        
+        .declaration p {
+            margin-bottom: 0.3rem;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        
+        /* 导航页样式 */
+        .nav-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding-top: 20%;
+        }
+        
+        .nav-module {
+            width: 100%;
+            max-width: 320px;
+            padding: 2rem;
+            margin: 1rem 0;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 20px;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .nav-module:hover {
+            transform: translateY(-5px);
+            border-color: rgba(100, 150, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .nav-title-2025 {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-title-2026 {
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 100;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        /* 星空交互页面 */
+        .stars-page {
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .page-title {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+            padding: 0 20px;
+        }
+        
+        .page-title-text {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-title-2025 {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .page-title-2026 {
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .page-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        
+        /* 关键词标签 */
+        .keyword-tag {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: keywordFloat 15s infinite ease-in-out;
+        }
+        
+        .keyword-tag-2025 {
+            color: rgba(79, 172, 254, 0.8);
+        }
+        
+        .keyword-tag-2026 {
+            color: rgba(67, 233, 123, 0.8);
+        }
+        
+        @keyframes keywordFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        
+        /* 专家星星 */
+        .expert-star {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            animation: starPulse 3s infinite alternate;
+        }
+        
+        .expert-star.clicked {
+            animation: none;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes starPulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.3); }
+            100% { transform: scale(1.2); box-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 40px rgba(255, 255, 255, 0.5); }
+        }
+        
+        .expert-star:hover {
+            transform: scale(1.4);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.9), 0 0 50px rgba(255, 255, 255, 0.6);
+        }
+        
+        .expert-star::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        
+        .expert-star-label {
+            position: absolute;
+            bottom: -25px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 3px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        
+        .expert-star:hover .expert-star-label {
+            opacity: 1;
+        }
+        
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 26, 0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background: var(--card-bg);
+            max-width: 100%;
+            margin: 60px auto 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--card-border);
+            animation: modalAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .modal-header {
+            padding: 1.8rem 1.5rem 1.2rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .modal-expert-info {
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-expert-info h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+        
+        .modal-expert-info .unit {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-section-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .modal-section-title i {
+            color: var(--accent-blue);
+        }
+        
+        .modal-section-content {
+            line-height: 1.7;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .modal-section-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .modal-section-content ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-section-content li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .modal-section-content li::before {
+            content: '•';
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+        
+        .core-viewpoints {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid;
+        }
+        
+        .core-2025 {
+            border-left-color: #4facfe;
+        }
+        
+        .core-2026 {
+            border-left-color: #43e97b;
+        }
+        
+        .core-viewpoints-title {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .core-viewpoints-content {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .modal-footer {
+            padding: 1.2rem 1.5rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-nav {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .modal-index {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        /* 星云效果 */
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .nebula-1 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #4facfe, transparent);
+            top: 10%;
+            left: 10%;
+            animation: nebulaFloat 25s infinite alternate ease-in-out;
+        }
+        
+        .nebula-2 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #764ba2, transparent);
+            bottom: 10%;
+            right: 10%;
+            animation: nebulaFloat 30s infinite alternate ease-in-out;
+        }
+        
+        @keyframes nebulaFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(15px, -15px) scale(1.1); }
+            100% { transform: translate(-15px, 10px) scale(0.9); }
+        }
+        
+        /* 底部声明（用于星空页面） */
+        .stars-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+            padding: 0 20px;
+        }
+        
+        .stars-declaration {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        
+        .stars-declaration p {
+            margin-bottom: 0.3rem;
+        }
+        
+        /* ================= 新增：年度关键词选择页 ================= */
+        .keywords-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+        
+        .keywords-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .keywords-title-2025 {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .keywords-title-2026 {
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .keywords-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            line-height: 1.5;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .keywords-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            padding: 0 20px;
+        }
+        
+        /* ================= 修改：关键词卡片悬浮效果 ================= */
+        .keyword-card {
+            flex: 0 0 auto;
+            padding: 18px 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(15, 23, 42, 0.7);
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            min-height: 70px;
+            min-width: 160px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .keyword-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+        
+        .keyword-card:hover::before {
+            left: 100%;
+        }
+        
+        .keyword-card:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(20, 30, 48, 0.9);
+        }
+        
+        .keyword-card.active {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(30, 41, 59, 0.95);
+        }
+        
+        .keyword-card-2025 {
+            animation: float2025 6s infinite ease-in-out;
+        }
+        
+        .keyword-card-2026 {
+            animation: float2026 6s infinite ease-in-out;
+        }
+        
+        @keyframes float2025 {
+            0%, 100% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+            50% { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(79, 172, 254, 0.2); }
+        }
+        
+        @keyframes float2026 {
+            0%, 100% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+            50% { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(67, 233, 123, 0.2); }
+        }
+        
+        .keyword-card-2025:hover {
+            border-color: rgba(79, 172, 254, 0.5);
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(0, 242, 254, 0.1));
+            animation: none;
+        }
+        
+        .keyword-card-2026:hover {
+            border-color: rgba(67, 233, 123, 0.5);
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.2), rgba(56, 249, 215, 0.1));
+            animation: none;
+        }
+        
+        .keyword-card-2025.active {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.2));
+            border-color: rgba(79, 172, 254, 0.7);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.3);
+            animation: none;
+        }
+        
+        .keyword-card-2026.active {
+            background: linear-gradient(135deg, rgba(67, 233, 123, 0.3), rgba(56, 249, 215, 0.2));
+            border-color: rgba(67, 233, 123, 0.7);
+            box-shadow: 0 20px 40px rgba(67, 233, 123, 0.3);
+            animation: none;
+        }
+        
+        /* ================= 新增：专家观点展示页 ================= */
+        .experts-page {
+            min-height: 100vh;
+            position: relative;
+            padding-top: 160px;
+            padding-bottom: 180px;
+        }
+        
+        .experts-title {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 20;
+            padding: 0 20px;
+        }
+        
+        .experts-title-text {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experts-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 0 auto 2.5rem auto; /* 增加底部间距，避免紧贴卡片 */
+            line-height: 1.4;
+        }
+        
+        .experts-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .expert-card {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            display: none;
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .expert-card.active {
+            display: block;
+            animation: cardAppear 0.5s ease-out;
+        }
+        
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .expert-header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+            padding-bottom: 15px;
+        }
+        
+        .expert-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+        
+        .expert-unit {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .expert-content {
+            line-height: 1.7;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 10px;
+            padding-bottom: 20px;
+        }
+        
+        .expert-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .expert-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .expert-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .expert-content::-webkit-scrollbar-thumb {
+            background: rgba(100, 150, 255, 0.3);
+            border-radius: 10px;
+        }
+        
+        .expert-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            margin-bottom: 80px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+            min-height: 60px;
+        }
+        
+        .expert-keyword-tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(100, 150, 255, 0.1);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* ================= 修改：卡片底部导航按钮（居中放置） ================= */
+        .expert-nav-container {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 0 30px;
+        }
+        
+        .expert-nav-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            min-width: 120px;
+            justify-content: center;
+        }
+        
+        .expert-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .expert-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .expert-nav-btn:disabled:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+        
+        .expert-index {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0 15px;
+        }
+        
+        /* 添加的按钮间距样式 */
+        .button-spacer {
+            margin-top: 2rem;
+            height: 1px;
+            width: 100%;
+        }
+        
+        /* ================= 新增：标题与卡片之间的间距 ================= */
+        .experts-title + .experts-container {
+            margin-top: 1.5rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .home-title {
+                font-size: 1.8rem;
+            }
+            
+            .home-subtitle {
+                font-size: 1rem;
+            }
+            
+            .intro-text {
+                font-size: 0.95rem;
+                padding: 0 5px;
+            }
+            
+            .nav-module {
+                max-width: 280px;
+                padding: 1.5rem;
+            }
+            
+            .nav-title {
+                font-size: 1.6rem;
+            }
+            
+            .page-title-text {
+                font-size: 1.8rem;
+            }
+            
+            .expert-star {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .keyword-tag {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                margin: 50px auto 20px;
+            }
+            
+            .modal-header {
+                padding: 1.5rem 1.2rem 1rem;
+            }
+            
+            .modal-body {
+                padding: 1.2rem;
+                max-height: 55vh;
+            }
+            
+            .modal-expert-info h2 {
+                font-size: 1.6rem;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .modal-nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            /* 移动端关键词页适配 */
+            .keywords-page {
+                padding-top: 100px;
+            }
+            
+            .keywords-title {
+                font-size: 1.8rem;
+            }
+            
+            .keywords-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+            }
+            
+            .keywords-container {
+                gap: 12px;
+                padding: 0 15px;
+            }
+            
+            .keyword-card {
+                padding: 16px 22px;
+                font-size: 1.1rem;
+                min-height: 65px;
+                min-width: 140px;
+            }
+            
+            /* 移动端专家页适配 - 增加标题与卡片之间的间距 */
+            .experts-page {
+                padding-top: 130px;
+                padding-bottom: 150px;
+            }
+            
+            .experts-title {
+                top: 70px;
+            }
+            
+            .experts-subtitle {
+                margin-bottom: 3rem; /* 增加移动端底部间距 */
+            }
+            
+            .expert-card {
+                padding: 25px;
+                margin: 20px 0;
+                min-height: 480px;
+            }
+            
+            .expert-name {
+                font-size: 1.8rem;
+            }
+            
+            .expert-content {
+                max-height: 240px;
+                font-size: 1rem;
+            }
+            
+            /* 移动端导航按钮适配 */
+            .expert-nav-container {
+                bottom: 20px;
+                gap: 15px;
+                padding: 0 25px;
+            }
+            
+            .expert-nav-btn {
+                padding: 8px 18px;
+                font-size: 0.9rem;
+                min-width: 110px;
+            }
+            
+            .expert-index {
+                font-size: 0.85rem;
+                margin: 0 10px;
+            }
+            
+            /* 移动端标题与卡片之间的间距调整 */
+            .experts-title + .experts-container {
+                margin-top: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-container {
+                padding: 15px;
+            }
+            
+            .home-title {
+                font-size: 1.6rem;
+            }
+            
+            .page-title-text {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+            
+            .nav-module {
+                max-width: 100%;
+                padding: 1.2rem;
+            }
+            
+            .expert-star {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .keyword-tag {
+                font-size: 0.9rem;
+            }
+            
+            /* 移动端关键词页适配 */
+            .keywords-page {
+                padding-top: 90px;
+            }
+            
+            .keywords-title {
+                font-size: 1.6rem;
+            }
+            
+            .keywords-subtitle {
+                font-size: 0.9rem;
+                padding: 0 15px;
+            }
+            
+            .keywords-container {
+                gap: 10px;
+                padding: 0 10px;
+            }
+            
+            .keyword-card {
+                padding: 14px 18px;
+                font-size: 1rem;
+                min-height: 60px;
+                min-width: 120px;
+            }
+            
+            /* 移动端专家页适配 - 进一步增加标题与卡片之间的间距 */
+            .experts-page {
+                padding-top: 110px;
+                padding-bottom: 130px;
+            }
+            
+            .experts-title-text {
+                font-size: 1.6rem;
+            }
+            
+            .experts-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 2.5rem; /* 在小屏幕上进一步增加间距 */
+            }
+            
+            .expert-card {
+                padding: 20px;
+                min-height: 460px;
+            }
+            
+            .expert-name {
+                font-size: 1.6rem;
+            }
+            
+            .expert-content {
+                font-size: 0.95rem;
+                max-height: 200px;
+                padding-bottom: 15px;
+            }
+            
+            .expert-keywords {
+                margin-bottom: 70px;
+                min-height: 50px;
+            }
+            
+            /* 移动端导航按钮适配 */
+            .expert-nav-container {
+                bottom: 15px;
+                gap: 10px;
+                padding: 0 20px;
+                flex-wrap: wrap;
+            }
+            
+            .expert-nav-btn {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+                min-width: 90px;
+            }
+            
+            .expert-index {
+                font-size: 0.8rem;
+                margin: 0;
+                width: 100%;
+                text-align: center;
+                order: -1;
+                margin-bottom: 10px;
+            }
+            
+            /* 小屏幕移动端标题与卡片之间的间距调整 */
+            .experts-title + .experts-container {
+                margin-top: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .keywords-container {
+                gap: 8px;
+            }
+            
+            .keyword-card {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+                min-width: 110px;
+                min-height: 55px;
+            }
+            
+            .expert-card {
+                padding: 18px;
+                min-height: 440px;
+            }
+            
+            .expert-name {
+                font-size: 1.5rem;
+            }
+            
+            .expert-nav-btn {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+                min-width: 80px;
+            }
+            
+            .expert-index {
+                font-size: 0.75rem;
+            }
+            
+            /* 超小屏幕移动端标题与卡片之间的间距调整 */
+            .experts-title + .experts-container {
+                margin-top: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="starfield">
+        <div class="stars" id="stars"></div>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+    </div>
+    
+    <!-- 返回按钮 -->
+    <button class="back-btn" id="backBtn" style="display: none;">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <!-- 首页 -->
+    <div class="page-container active" id="home-page">
+        <div class="home-page">
+            <div class="home-header">
+                <h1 class="home-title">AI 2025·回响 & 2026·前瞻</h1>
+                <p class="home-subtitle">
+                    汇聚学术与产业观点<br>
+                    勾勒人工智能的技术现实与未来演进
+                </p>
+            </div>
+            
+            <div class="intro-text">
+                <p>2025，人工智能走过了从概念到落地的关键一年。AI不再是实验室里的算法游戏,它重构了从技术研究到商业落地的每一个环节。有人说这是"AI元年"，也有人说泡沫正在聚集，还有人说真正的变革才刚刚开始。</p>
+                <p>为此，我们邀请了数十位来自学术界和产业界的专家，分享他们对AI技术演进的洞察。</p>
+                <p>我们将这些观点呈现在星空，你可以通过点击按钮浏览每位专家的见解。希望这些洞察能为你点亮通往2026的技术路标。</p>
+            </div>
+            
+            <div class="home-footer">
+                <button class="btn btn-primary" id="toNavPage">
+                    点击浏览专家观点
+                </button>
+                
+                <!-- 添加间距容器 -->
+                <div class="button-spacer"></div>
+                
+                <div class="declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 导航页 -->
+    <div class="page-container" id="nav-page">
+        <div class="nav-page">
+            <div class="nav-module" id="nav2025">
+                <h2 class="nav-title nav-title-2025">2025·技术回响</h2>
+                <p class="nav-description">回顾 2025 年AI技术前沿的关键进展，聚焦代码智能体、深度研究与多模态模型等重要突破，梳理技术演进脉络。</p>
+                <button class="btn" id="to2025KeywordsPage">
+                    点击查看年度关键词
+                </button>
+            </div>
+            
+            <div class="nav-module" id="nav2026">
+                <h2 class="nav-title nav-title-2026">2026·行业共识</h2>
+                <p class="nav-description">展望 2026 年行业关注的核心方向，围绕记忆机理、在线学习、AI Agent 与具身智能等共识性议题，勾勒行业发展路径。</p>
+                <button class="btn" id="to2026KeywordsPage">
+                    点击查看年度关键词
+                </button>
+            </div>
+            
+            <div class="home-footer" style="margin-top: 2rem;">
+                <div class="declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 2025年度关键词选择页 -->
+    <div class="page-container" id="keywords-2025-page">
+        <div class="keywords-page">
+            <h1 class="keywords-title keywords-title-2025">2025·年度关键词</h1>
+            <p class="keywords-subtitle">点击关键词，查看该关键词对应的所有专家观点</p>
+            
+            <div class="keywords-container" id="keywordsContainer2025">
+                <!-- 2025年度关键词将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="home-footer">
+                <div class="declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 2026年度关键词选择页 -->
+    <div class="page-container" id="keywords-2026-page">
+        <div class="keywords-page">
+            <h1 class="keywords-title keywords-title-2026">2026·年度关键词</h1>
+            <p class="keywords-subtitle">点击关键词，查看该关键词对应的所有专家观点</p>
+            
+            <div class="keywords-container" id="keywordsContainer2026">
+                <!-- 2026年度关键词将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="home-footer">
+                <div class="declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 2025专家观点展示页 -->
+    <div class="page-container" id="experts-2025-page">
+        <div class="experts-page">
+            <div class="experts-title">
+                <h1 class="experts-title-text page-title-2025" id="expertsTitle2025">2025·技术回响</h1>
+                <p class="experts-subtitle" id="expertsSubtitle2025">查看专家观点</p>
+            </div>
+            
+            <div class="experts-container" id="expertsContainer2025">
+                <!-- 专家观点卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="stars-footer">
+                <div class="stars-declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 2026专家观点展示页 -->
+    <div class="page-container" id="experts-2026-page">
+        <div class="experts-page">
+            <div class="experts-title">
+                <h1 class="experts-title-text page-title-2026" id="expertsTitle2026">2026·行业共识</h1>
+                <p class="experts-subtitle" id="expertsSubtitle2026">查看专家观点</p>
+            </div>
+            
+            <div class="experts-container" id="expertsContainer2026">
+                <!-- 专家观点卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="stars-footer">
+                <div class="stars-declaration">
+                    <p>「AI 2025·回响 & 2026·前瞻」大咖观点集</p>
+                    <p>数据来源：AI领域专家访谈</p>
+                    <p>设计开发：AI金句星空交互项目</p>
+                    <p>本页面仅用于观点展示与可视化设计，专家观点不代表官方立场</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 专家详情模态框 -->
+    <div class="modal" id="expertModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" id="closeModal">&times;</button>
+                
+                <div class="modal-expert-info">
+                    <h2 id="modalName">唐杰</h2>
+                    <div class="unit" id="modalUnit">清华大学</div>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="modal-section-title">
+                        <i class="fas fa-quote-left"></i>
+                        <span id="modalYearTitle">2025年观点</span>
+                    </div>
+                    <div class="modal-section-content" id="modalContent">
+                        <!-- 专家观点内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="core-viewpoints" id="modalCoreViewpoints">
+                    <div class="core-viewpoints-title">
+                        <i class="fas fa-star"></i>
+                        <span>核心观点</span>
+                    </div>
+                    <div class="core-viewpoints-content" id="modalCoreContent">
+                        <!-- 核心观点内容将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <div class="modal-nav">
+                    <button class="nav-btn prev" id="prevExpert">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>上一位</span>
+                    </button>
+                    <button class="nav-btn next" id="nextExpert">
+                        <span>下一位</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="modal-index">
+                    <span id="currentExpertIndex">1</span> / <span id="totalExperts">18</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 专家数据 - 从Excel表格提取并整理
+        const experts = [
+            {
+                id: 1,
+                name: "唐杰",
+                unit: "清华大学",
+                review2025: `1. Coding Agent：毫无疑问，coding 能力的崛起延长了 AGI 热潮的巅峰期。基座模型的编程能力大幅提升，能够自动完成代码编写、修复和重构等任务，仅通过自然语言指令即可在后台端到端执行，并在 IDE 中提供代码建议与审查。
+                
+2. Deep Research（DR）：DR 是 AGI 的另一项重要成就。Deep Research 的"交错式思维"通过在推理与行动（如网络搜索）之间不断切换，使模型在每一步根据已有结果进行决策，逐步分析和整合多源信息，最终生成研究报告。
+
+3. 多模态：多模态模型已能同时处理文本、图像和音频，实现接近无缝的跨模态理解、交互与创作，显著拓展了 AI 的应用边界。`,
+                core2025: "Coding Agent、AGI、Deep Research、多模态",
+                keywords2025: ["Coding Agent", "AGI", "Deep Research", "多模态", "代码生成", "交错思维", "模型能力"],
+                forecast2026: `1. 记忆机理：大模型将拥有类似人类的短期记忆、中期记忆、长期记忆。
+                
+2. 在线学习能力：通过在线学习，大模型将实现自进化，自我演进。
+
+3. 新的scaling范式：再一次拓展AI智能的上界。
+
+4. AI Agent：一大批真正替代特定工种的AI Agent会出现，行业研究员、前台、HR、PR、行政等。
+
+5. 具身机器人：机器人会取得极大进步。`,
+                core2026: "记忆机理、在线学习、自进化、scaling范式、AI Agent",
+                keywords2026: ["记忆机理", "在线学习", "自进化", "scaling范式", "AI Agent", "具身机器人", "行业应用"]
+            },
+            {
+                id: 2,
+                name: "黄民烈",
+                unit: "清华大学",
+                review2025: "MoE架构的成功，大规模强化学习算法的应用，智能体工具调用的成熟",
+                core2025: "MoE大模型、强化学习、工具调用",
+                keywords2025: ["MoE大模型", "强化学习", "工具调用", "算法应用"],
+                forecast2026: "生物制药，分子、材料，心理健康有突破性应用",
+                core2026: "生物制药、分子、材料、心理健康、突破性应用",
+                keywords2026: ["生物制药", "分子", "材料", "心理健康", "突破性应用"]
+            },
+            {
+                id: 3,
+                name: "刘知远",
+                unit: "清华大学",
+                review2025: "深度思考、代码大模型、智能体",
+                core2025: "深度思考、代码大模型、智能体、AI技术",
+                keywords2025: ["深度思考", "代码大模型", "智能体", "AI技术"],
+                forecast2026: "具身智能、端侧智能、科学智能",
+                core2026: "具身智能、端侧智能、科学智能",
+                keywords2026: ["具身智能", "端侧智能", "科学智能", "智能发展"]
+            },
+            {
+                id: 4,
+                name: "包塔",
+                unit: "奇点灵智创始人",
+                review2025: `1. 前沿AI获得IMO/IOI金牌，AI实现在testing time花几小时解决难题；
+                
+2. Sora2，视频生成效果超过很多真人拍摄；
+
+3. DeepSeek / Qwen为代表的开源模型性能缩小与顶尖闭源模型差别；`,
+                core2025: "AI数学、Sora2、视频生成、开源模型",
+                keywords2025: ["AI竞赛", "Sora2", "视频生成", "开源模型", "性能突破"],
+                forecast2026: `1. Coding能力，超越50%的工程师水平；
+                
+2. 家庭场景出现AI智能硬件爆款；
+
+3. 实时生成视频达到真人拍摄水平；`,
+                core2026: "Coding能力、AI硬件、家庭场景、实时生成",
+                keywords2026: ["Coding能力", "AI硬件", "家庭场景", "实时生成", "视频技术"]
+            },
+            {
+                id: 5,
+                name: "王宏宁",  // 已修改
+                unit: "清华大学",
+                review2025: `1. 长思维链推理模型DeepSeek-R1达成闭源模型性能并开源；
+                
+2. Minimax推出并开源MiniMax-M1混合架构大模型；
+
+3. DeepMind Genie3 世界模型`,
+                core2025: "DeepSeek-R1、开源模型、世界模型",
+                keywords2025: ["DeepSeek-R1", "长思维链", "开源模型", "混合架构", "世界模型"],
+                forecast2026: `1. 大模型底层架构突破full attention，降低训推开销；
+                
+2. 模型更新突破现有显式梯度回传机制，实现长程持续学习；
+
+3. 大模型底层机理研究获得突破性进展，改变目前经验性试错的发展模式；
+
+4. 国产算力突破，带来超越Nvidia的性价比`,
+                core2026: "底层架构、持续学习、机理研究、国产算力",
+                keywords2026: ["底层架构", "持续学习", "机理研究", "国产算力", "性价比突破"]
+            },
+            {
+                id: 6,
+                name: "周枫",
+                unit: "网易有道创始人",
+                review2025: "Agents、强化学习、Coding",
+                core2025: "Agents、强化学习、Coding",
+                keywords2025: ["Agents", "强化学习", "Coding", "AI应用"],
+                forecast2026: "视觉agents的成熟，国民app，国产算力",
+                core2026: "视觉agents、国民app、国产算力",
+                keywords2026: ["视觉agents", "国民app", "国产算力", "技术成熟"]
+            },
+            {
+                id: 7,
+                name: "马为之",
+                unit: "清华大学",
+                review2025: "deepseek-r1为代表的强化学习推理增强范式；基于diffusion的生成式人工智能新基座探索；gui-agent的尝试与应用探索",
+                core2025: "Deepseek-r1、强化学习、生成式AI、GUI智能体",
+                keywords2025: ["deepseek-r1", "强化学习", "推理增强", "diffusion", "生成式AI", "gui-agent"],
+                forecast2026: "技术侧的话，智能体记忆，具身多模态和智能体群协作这三块",
+                core2026: "智能体记忆、具身多模态、智能体群协作",
+                keywords2026: ["智能体记忆", "具身多模态", "智能体群协作", "技术突破"]
+            },
+            {
+                id: 8,
+                name: "杜政晓",
+                unit: "清华大学",
+                review2025: "Deepseek-r1、Claude code、nano banana",
+                core2025: "Deepseek-r1、Claude code、nano banana",
+                keywords2025: ["Deepseek-r1", "Claude code", "nano banana", "AI模型"],
+                forecast2026: "世界模型、在线学习、智能体",
+                core2026: "世界模型、在线学习、智能体",
+                keywords2026: ["世界模型", "在线学习", "智能体", "长期智能体"]
+            },
+            {
+                id: 9,
+                name: "俞凯",
+                unit: "思必驰创始人",
+                review2025: "推理大模型、扩散模型、多模态",
+                core2025: "推理大模型、扩散模型、多模态",
+                keywords2025: ["推理大模型", "扩散模型", "多模态", "通用理解"],
+                forecast2026: "智能体物理化，长链路可靠安全执行，多模态端侧大模型",
+                core2026: "智能体、多模态端侧大模型",
+                keywords2026: ["智能体物理化", "长链路执行", "多模态端侧", "安全可靠"]
+            },
+            {
+                id: 10,
+                name: "史佳欣",
+                unit: "xmax创始人",
+                review2025: `1. 强化学习的大规模应用(如deepseek-R1)
+                
+2. 多模态统一建模带来的图像编辑能力(如gpt4o、nano banana)
+
+3. 音视频同步的视频生成模型(如veo3、sora2)`,
+                core2025: "DeepSeek-R1、强化学习、多模态、Sora2、视频生成",
+                keywords2025: ["强化学习", "多模态", "图像编辑", "视频生成", "音视频同步"],
+                forecast2026: `1. 通用agent能力大幅提升
+                
+2. 实时视频生成能力可以开始落地
+
+3. 类似图像编辑的视频编辑能力`,
+                core2026: "通用agent、实时视频生成、视频编辑",
+                keywords2026: ["通用agent", "实时视频生成", "视频编辑", "能力提升"]
+            },
+            {
+                id: 11,
+                name: "翟季冬",
+                unit: "清华大学",
+                review2025: "Deepseek软硬协同优化，强化学习训练框架，MOE大模型推理",
+                core2025: "MoE大模型、强化学习、DeepSeek-R1",
+                keywords2025: ["Deepseek", "软硬协同", "强化学习", "训练框架", "MOE", "推理优化"],
+                forecast2026: "",
+                core2026: "",
+                keywords2026: []
+            },
+            {
+                id: 12,
+                name: "卢宗青",
+                unit: "北京大学",
+                review2025: `1. 大规模人类数据用于VLA训练；
+                
+2. 双足人形机器人全身摇操系统；
+
+3. 轻巧高自由度直驱灵巧手`,
+                core2025: "VLA训练、具身智能、人形机器人",
+                keywords2025: ["VLA训练", "具身智能", "人形机器人", "灵巧手", "机器人系统"],
+                forecast2026: `1. 具有通用性的灵巧手VLA预训练模型；
+                
+2. 双足人形机器人移动操作模型；
+
+3. 垂直场景落地，代替人类劳动`,
+                core2026: "VLA预训练、垂直场景、具身智能",
+                keywords2026: ["VLA预训练", "移动操作", "垂直场景", "代替劳动", "具身智能"]
+            },
+            {
+                id: 13,
+                name: "章明星",
+                unit: "清华大学",
+                review2025: `1. 在系统层面，大型 MoE 模型推理方案的进步被普遍认为是最为关键的一项成果，其中包括与 SGLang / vLLM 社区协同推进的 P/D 分离机制以及 EP 规模扩展等工作；
+                
+2. 在硬件层面，当前阶段的主要进展集中体现在超节点架构的应用；
+
+3. 以 KTransformers 为代表的异构协同计算方案亦具备重要意义，另一项值得关注的进展则是开源强化学习（RL）框架的持续发展`,
+                core2025: "MoE 模型、超节点架构、强化学习",
+                keywords2025: ["MoE模型", "推理方案", "超节点", "异构协同", "开源RL"],
+                forecast2026: `1. 低成本的超长上下文推理架构（需要模型架构和系统一起 co-design 才能实现）；
+                
+2. 在线大规模的 Computer Use RL 系统实现纯数字层面接近 AGI 的体验；
+
+3. 最新的模型能真的半自动化的发现些新的科学/数学发现`,
+                core2026: "超长上下文推理、AGI体验、科学/数学发现",
+                keywords2026: ["超长上下文", "Computer Use RL", "AGI体验", "科学发现", "数学发现"]
+            },
+            {
+                id: 14,
+                name: "任晓雨",
+                unit: "动易科技",
+                review2025: `1. 行星关节人形机器人的成熟量产
+                
+2. mimic 算法的simtoreal
+
+3. 摆线关节方案的人形机器人推出`,
+                core2025: "人形机器人、mimic 算法",
+                keywords2025: ["人形机器人", "行星关节", "mimic算法", "simtoreal", "摆线关节"],
+                forecast2026: `1. 双足人形机器人自主决策能力的突破
+                
+2. 视觉模块的simtoreal
+
+3. 超越人类运动能力的人形机器人本体的诞生`,
+                core2026: "具身智能、自主决策、视觉模块、运动能力",
+                keywords2026: ["具身智能", "自主决策", "视觉模块", "运动能力", "机器人本体"]
+            },
+            {
+                id: 15,
+                name: "顾晓韬",
+                unit: "智谱AI",
+                review2025: `1. 强基座模型结合强化学习带来的推理能力提升：以 DeepSeek V3+R1、OpenAI O3 等为代表，强化学习与高能力基座模型的结合显著增强了模型在复杂推理任务中的表现。
+                
+2. Coding 能力跃迁推动的生产力提升：除各类模型在竞赛型 Coding 榜单上持续刷新成绩外，以 Anthropic Claude 为代表的编程模型已在实际生产场景中切实提升开发效率，带来可观的用户规模与流量，显示出编程可能成为大模型的首个成熟应用场景。
+
+3. 以 GPT-4o、Sora 2 为代表的生成模型效果提升：除图像与视频生成在质量和真实性上的显著进步外，GPT-4o 在理解与生成能力的统一方面展现出突出潜力，例如生成逼真的文本内容和知识密集型图表等。`,
+                core2025: "强化学习、Coding、视频生成、Sora 2",
+                keywords2025: ["强化学习", "推理能力", "Coding能力", "生成模型", "GPT-4o", "Sora2"],
+                forecast2026: `1. 通用reward模型驱动的全领域强化学习带来的新scaling law；
+                
+2. 线性注意力等新模型架构带来的训推效率质变；
+
+3. 通用agent能力达到真实应用水平，例如在具备经济价值的任务上无人驾驶2-12小时完成复杂任务；`,
+                core2026: "通用reward模型、scaling law、线性注意力、通用agent",
+                keywords2026: ["通用reward模型", "scaling law", "线性注意力", "训推效率", "通用agent"]
+            },
+            {
+                id: 16,
+                name: "王小川",
+                unit: "百川智能创始人",
+                review2025: "代码",
+                core2025: "代码",
+                keywords2025: ["代码", "编程", "软件开发"],
+                forecast2026: "医疗",
+                core2026: "医疗",
+                keywords2026: ["医疗", "健康", "AI医疗"]
+            },
+            {
+                id: 17,
+                name: "吕鑫",
+                unit: "智普",
+                review2025: `1. RL在数学代码领域取得大的突破多数数学问题已经被解决；
+                
+2. Claude code等Agent真实落地，带来真实生产力提升；
+
+3. Sora2视频语音联合生成，效果非常好。`,
+                core2025: "AI数学、AI agent、Claude code、强化学习",
+                keywords2025: ["RL", "数学代码", "Claude code", "Agent落地", "Sora2", "视频生成"],
+                forecast2026: `1. Agentic RL能够取得真正的泛化，无需在所有领域都进行RL；
+                
+2. 在线学习取得突破，模型能够在推理的过程中不断学习进化；
+
+3. code agent能够真正取代日常的研究开发，极大降低人类参与`,
+                core2026: "agentic RL、泛化能力、推理学习、codeagent",
+                keywords2026: ["Agentic RL", "泛化能力", "在线学习", "推理学习", "code agent"]
+            },
+            {
+                id: 18,
+                name: "任炬",
+                unit: "清华大学",
+                review2025: `1. 以deepseek为代表的大模型将MoE架构的性能与效率拔高到了一个新的维度；
+                
+2. 大模型的规划能力与工具调用能力的发展推动着AI Agent逐步走向实用；
+
+3. 大模型的多模态处理能力跃升了一个台阶推动了具身智能的快速发展。`,
+                core2025: "MoE架构、工具调用、AI agent、多模态、具身智能",
+                keywords2025: ["MoE架构", "性能效率", "规划能力", "工具调用", "多模态", "具身智能"],
+                forecast2026: `1. 端侧大模型及其计算框架进一步发展，推动性能和效率的极速提升，赋能更多样的终端应用与场景；
+                
+2. 以Diffusion LLM为代表的一系列新型大模型架构会有新的突破，带来新的发展路径；
+
+3. 以世界模型为代表的新技术会进一步推动具身智能的发展。`,
+                core2026: "端侧大模型、计算框架、大模型架构、世界模型",
+                keywords2026: ["端侧大模型", "计算框架", "Diffusion LLM", "新型架构", "世界模型"]
+            }
+        ];
+
+        // ================= 新增：静态筛选机制 =================
+        // 2025年关键词与专家映射
+        const keywordMapping2025 = {
+            "强化学习": ["周枫", "顾晓韬", "吕鑫"],
+            "多模态": ["俞凯"],
+            "DeepSeek-R1": ["马为之", "杜政晓", "王宏宁", "史佳欣"],  // 已修改
+            "MoE大模型": ["黄民烈", "翟季冬", "章明星", "任炬"],
+            "视频生成": ["包塔"],
+            "Coding Agent": ["唐杰", "刘知远", "王小川"],
+            "具身智能": ["任晓雨", "卢宗青"]
+        };
+        
+        // 2026年关键词与专家映射
+        const keywordMapping2026 = {
+            "大模型": ["唐杰", "王宏宁", "章明星", "顾晓韬"],  // 已修改
+            "具身智能": ["刘知远", "任晓雨", "卢宗青"],
+            "智能体": ["马为之", "周枫", "俞凯", "史佳欣"],
+            "场景应用": ["王小川", "包塔", "黄民烈"],
+            "世界模型": ["杜政晓"],
+            "强化学习": ["吕鑫"],
+            "端侧智能": ["任炬"]
+        };
+        
+        // 年度关键词数据
+        const YEAR_KEYWORDS = {
+            2025: ["强化学习", "多模态", "DeepSeek-R1", "MoE大模型", "视频生成", "Coding Agent", "具身智能"],
+            2026: ["大模型", "具身智能", "智能体", "场景应用", "世界模型", "强化学习", "端侧智能"]
+        };
+
+        // 全局变量
+        let currentPage = "home";
+        let currentYear = "2025"; // 当前查看的年份
+        let currentKeyword = ""; // 当前选中的关键词
+        let currentExperts = []; // 当前显示的专家数组
+        let currentExpertIndex = 0; // 当前专家索引
+        let pageHistory = ["home"]; // 页面历史记录
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createStarsBackground();
+            setupEventListeners();
+            updateBackButton();
+        });
+
+        // 创建星空背景
+        function createStarsBackground() {
+            const container = document.getElementById('stars');
+            const starCount = 300;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random() * 3;
+                const starType = size < 1 ? 'small' : size < 2 ? 'medium' : 'large';
+                
+                star.className = `star ${starType}`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // 所有星星都闪烁
+                star.classList.add('twinkle');
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${2 + Math.random() * 4}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // ================= 渲染年度关键词选择页 =================
+        function renderKeywordsPage(year) {
+            const containerId = `keywordsContainer${year}`;
+            const container = document.getElementById(containerId);
+            
+            if (!container) return;
+            
+            // 清空容器
+            container.innerHTML = '';
+            
+            // 获取当前年份的年度关键词
+            const keywords = YEAR_KEYWORDS[year];
+            
+            // 添加年度关键词卡片
+            keywords.forEach((keyword, index) => {
+                const card = document.createElement('div');
+                card.className = `keyword-card keyword-card-${year}`;
+                card.dataset.keyword = keyword;
+                card.dataset.year = year;
+                
+                // 添加浮动动画延迟，创建波浪效果
+                card.style.animationDelay = `${index * 0.2}s`;
+                
+                const keywordText = document.createElement('div');
+                keywordText.textContent = keyword;
+                
+                card.appendChild(keywordText);
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // ================= 根据关键词筛选专家（静态映射） =================
+        function filterExpertsByKeyword(keyword, year) {
+            currentKeyword = keyword;
+            currentYear = year;
+            currentExpertIndex = 0; // 重置索引
+            
+            // 获取静态映射
+            const mapping = year === "2025" ? keywordMapping2025 : keywordMapping2026;
+            
+            // 获取专家姓名数组
+            const expertNames = mapping[keyword] || [];
+            
+            // 根据姓名查找专家对象
+            currentExperts = expertNames.map(name => {
+                return experts.find(expert => expert.name === name);
+            }).filter(expert => expert !== undefined);
+            
+            // 更新专家页标题
+            updateExpertsTitle(year, keyword);
+            
+            // 渲染专家观点展示页
+            renderExpertsPage(year, currentExperts);
+            
+            // 显示专家页
+            showPage('experts');
+        }
+        
+        // ================= 更新专家页标题 =================
+        function updateExpertsTitle(year, keyword) {
+            const titleId = `expertsTitle${year}`;
+            const subtitleId = `expertsSubtitle${year}`;
+            const titleElement = document.getElementById(titleId);
+            const subtitleElement = document.getElementById(subtitleId);
+            
+            if (titleElement) {
+                titleElement.textContent = `${year}·${keyword}`;
+            }
+            
+            if (subtitleElement) {
+                const count = currentExperts.length;
+                subtitleElement.textContent = `共找到 ${count} 位专家的观点`;
+            }
+        }
+        
+        // ================= 渲染专家观点展示页 =================
+        function renderExpertsPage(year, expertsList) {
+            const containerId = `expertsContainer${year}`;
+            const container = document.getElementById(containerId);
+            
+            if (!container) return;
+            
+            // 清空容器
+            container.innerHTML = '';
+            
+            // 如果没有专家，显示提示信息
+            if (expertsList.length === 0) {
+                const emptyCard = document.createElement('div');
+                emptyCard.className = 'expert-card active';
+                emptyCard.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h2 style="color: var(--text-muted); margin-bottom: 20px;">暂无相关专家观点</h2>
+                        <p style="color: var(--text-muted); line-height: 1.6;">没有找到与"${currentKeyword}"相关的专家观点。</p>
+                    </div>
+                `;
+                container.appendChild(emptyCard);
+                return;
+            }
+            
+            // 为每位专家创建卡片
+            expertsList.forEach((expert, index) => {
+                const card = document.createElement('div');
+                card.className = 'expert-card';
+                card.dataset.index = index;
+                
+                if (index === 0) {
+                    card.classList.add('active');
+                }
+                
+                // 获取专家观点内容
+                const expertContent = year === "2025" ? expert.review2025 : expert.forecast2026;
+                const expertKeywords = year === "2025" ? expert.keywords2025 : expert.keywords2026;
+                const formattedContent = formatExpertContent(expertContent);
+                
+                // 创建关键词标签
+                let keywordsHtml = '';
+                if (expertKeywords && expertKeywords.length > 0) {
+                    keywordsHtml = expertKeywords.map(keyword => 
+                        `<div class="expert-keyword-tag">${keyword}</div>`
+                    ).join('');
+                }
+                
+                // 创建导航按钮（只有多位专家时才显示）
+                let navHtml = '';
+                if (expertsList.length > 1) {
+                    const prevDisabled = index === 0 ? 'disabled' : '';
+                    const nextDisabled = index === expertsList.length - 1 ? 'disabled' : '';
+                    
+                    navHtml = `
+                        <div class="expert-nav-container">
+                            <button class="expert-nav-btn prev" ${prevDisabled}>
+                                <i class="fas fa-chevron-left"></i>
+                                <span>上一位</span>
+                            </button>
+                            <div class="expert-index">${index + 1} / ${expertsList.length}</div>
+                            <button class="expert-nav-btn next" ${nextDisabled}>
+                                <span>下一位</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="expert-header">
+                        <h2 class="expert-name">${expert.name}</h2>
+                        <div class="expert-unit">${expert.unit || "未提供单位"}</div>
+                    </div>
+                    <div class="expert-content">
+                        ${formattedContent}
+                    </div>
+                    ${keywordsHtml ? `<div class="expert-keywords">${keywordsHtml}</div>` : ''}
+                    ${navHtml}
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // 设置导航事件
+            setupExpertNavEvents(year, expertsList.length);
+        }
+        
+        // ================= 设置专家导航事件 =================
+        function setupExpertNavEvents(year, totalExperts) {
+            if (totalExperts <= 1) return;
+            
+            // 为所有卡片添加导航事件
+            const cards = document.querySelectorAll(`#expertsContainer${year} .expert-card`);
+            
+            cards.forEach(card => {
+                const prevBtn = card.querySelector('.expert-nav-btn.prev');
+                const nextBtn = card.querySelector('.expert-nav-btn.next');
+                const cardIndex = parseInt(card.dataset.index);
+                
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (cardIndex > 0) {
+                            navigateToExpert(year, cardIndex - 1);
+                        }
+                    });
+                }
+                
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (cardIndex < totalExperts - 1) {
+                            navigateToExpert(year, cardIndex + 1);
+                        }
+                    });
+                }
+            });
+        }
+        
+        // ================= 导航到指定专家 =================
+        function navigateToExpert(year, index) {
+            const containerId = `expertsContainer${year}`;
+            const container = document.getElementById(containerId);
+            
+            if (!container) return;
+            
+            // 隐藏所有卡片
+            const cards = container.querySelectorAll('.expert-card');
+            cards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // 显示目标卡片
+            const targetCard = container.querySelector(`.expert-card[data-index="${index}"]`);
+            if (targetCard) {
+                targetCard.classList.add('active');
+                currentExpertIndex = index;
+                
+                // 滚动到卡片位置
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 首页按钮
+            document.getElementById('toNavPage').addEventListener('click', function() {
+                showPage('nav');
+            });
+            
+            // 导航页按钮
+            document.getElementById('to2025KeywordsPage').addEventListener('click', function() {
+                currentYear = "2025";
+                showPage('keywords-2025');
+                // 渲染2025年度关键词
+                setTimeout(() => {
+                    renderKeywordsPage("2025");
+                }, 100);
+            });
+            
+            document.getElementById('to2026KeywordsPage').addEventListener('click', function() {
+                currentYear = "2026";
+                showPage('keywords-2026');
+                // 渲染2026年度关键词
+                setTimeout(() => {
+                    renderKeywordsPage("2026");
+                }, 100);
+            });
+            
+            // 返回按钮
+            document.getElementById('backBtn').addEventListener('click', function() {
+                goBack();
+            });
+            
+            // 关键词卡片点击事件
+            document.addEventListener('click', function(e) {
+                const keywordCard = e.target.closest('.keyword-card');
+                if (keywordCard) {
+                    const keyword = keywordCard.dataset.keyword;
+                    const year = keywordCard.dataset.year;
+                    
+                    // 筛选专家并显示专家页
+                    filterExpertsByKeyword(keyword, year);
+                }
+            });
+            
+            // 关闭模态框按钮
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('expertModal').style.display = 'none';
+            });
+            
+            // 点击模态框外部关闭
+            document.getElementById('expertModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // 键盘事件支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.getElementById('expertModal').style.display = 'none';
+                }
+                
+                // 左右箭头切换专家
+                if (currentPage === 'experts' && currentExperts.length > 1) {
+                    if (e.key === 'ArrowLeft' && currentExpertIndex > 0) {
+                        navigateToExpert(currentYear, currentExpertIndex - 1);
+                    } else if (e.key === 'ArrowRight' && currentExpertIndex < currentExperts.length - 1) {
+                        navigateToExpert(currentYear, currentExpertIndex + 1);
+                    }
+                }
+            });
+        }
+        
+        // 显示页面
+        function showPage(page) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // 显示目标页面
+            let pageId;
+            
+            switch(page) {
+                case 'home':
+                    pageId = 'home-page';
+                    break;
+                case 'nav':
+                    pageId = 'nav-page';
+                    break;
+                case 'keywords-2025':
+                    pageId = 'keywords-2025-page';
+                    break;
+                case 'keywords-2026':
+                    pageId = 'keywords-2026-page';
+                    break;
+                case 'experts':
+                    // 根据当前年份显示对应的专家页
+                    pageId = currentYear === "2025" ? "experts-2025-page" : "experts-2026-page";
+                    break;
+            }
+            
+            if (pageId) {
+                document.getElementById(pageId).classList.add('active');
+                currentPage = page;
+                
+                // 更新页面历史
+                if (pageHistory[pageHistory.length - 1] !== page) {
+                    pageHistory.push(page);
+                }
+            }
+            
+            // 更新返回按钮显示
+            updateBackButton();
+        }
+        
+        // 更新返回按钮
+        function updateBackButton() {
+            const backBtn = document.getElementById('backBtn');
+            
+            if (currentPage === 'home') {
+                backBtn.style.display = 'none';
+            } else {
+                backBtn.style.display = 'flex';
+            }
+        }
+        
+        // 返回上一页
+        function goBack() {
+            if (pageHistory.length > 1) {
+                // 移除当前页面
+                pageHistory.pop();
+                // 显示上一页
+                const prevPage = pageHistory[pageHistory.length - 1];
+                showPage(prevPage);
+            }
+        }
+        
+        // 格式化专家内容（处理换行和列表）
+        function formatExpertContent(content) {
+            if (!content) return '<p>未提供内容</p>';
+            
+            // 将数字开头的点转换为列表项
+            let formatted = content.replace(/\n\s*\n/g, '</p><p>');
+            formatted = formatted.replace(/\n/g, '<br>');
+            
+            // 处理数字列表
+            formatted = formatted.replace(/(\d+\.)\s*/g, '</p><p>$1 ');
+            
+            // 处理中文数字列表
+            formatted = formatted.replace(/(一、|二、|三、|四、|五、|六、|七、|八、|九、|十、)/g, '</p><p>$1');
+            
+            // 确保有p标签包裹
+            if (!formatted.startsWith('<p>')) {
+                formatted = '<p>' + formatted + '</p>';
+            }
+            
+            // 移除空的p标签
+            formatted = formatted.replace(/<p><\/p>/g, '');
+            
+            return formatted;
+        }
+    </script>
+</body>
+</html>
